@@ -1,0 +1,24 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&display=swap');
+.subtitle-text {
+    color: var(--primary);
+    font-size: 25px;
+    letter-spacing: 15%;
+    opacity: 0;
+
+    animation: 700ms fade-in forwards;
+    animation-delay: 500ms;
+
+    font-family: "Fredoka", sans-serif;
+    font-weight: 1000;
+
+    user-select: none;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}

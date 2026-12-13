@@ -1,0 +1,39 @@
+.background-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.stars {
+  position: fixed;
+  top: -500%;
+  left: -500%;
+  width: 1000%;
+  height: 1000%;
+  background-image: url(src/assets/StarsBig.webp);
+  background-repeat: repeat;
+  opacity: 60%;
+  z-index: -10;
+}
+
+.big-stars {
+  background-size: 10.0%;
+  filter: blur(3px);
+}
+
+.medium-stars {
+  background-size: 5.0%;
+  filter: blur(0.2px);
+}
+
+.small-stars {
+  background-size: 2.0%;
+  filter: blur(5px);
+}

@@ -1,0 +1,9 @@
+.logo-container {
+  display: flex;
+  gap: 100px;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  height: 300px;
+  width: 1300px;
+}
