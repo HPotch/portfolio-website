@@ -1,7 +1,7 @@
-import { useState, useEffect, useRef, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useRef, useLayoutEffect, forwardRef, useImperativeHandle } from 'react';
 import './Logo.css';
 
-function LogoLetter({ sprite, spriteWidth, onMouseEnter, onMouseLeave, onMouseDown, onMouseUp }) {
+const LogoLetter = forwardRef(({ sprite, spriteWidth, onMouseEnter, onMouseLeave, onMouseDown, onMouseUp }, ref) => {
   // Events
   const [style, setStyle] = useState({transform: 'translate(0px, 0px) rotate(0deg)',});
   
@@ -16,7 +16,7 @@ function LogoLetter({ sprite, spriteWidth, onMouseEnter, onMouseLeave, onMouseDo
   // CREATE VARIABLES
   // References
   const mousePosition = useRef({ x: 0, y: 0 });
-  const imgRef = useRef();
+  const imgRef = useRef(null);
   const anchor = useRef({ x: 0, y: 0 });
 
   // Settings
@@ -105,7 +105,7 @@ function LogoLetter({ sprite, spriteWidth, onMouseEnter, onMouseLeave, onMouseDo
       linearVelocity.current.x *= linearFriction;
       linearVelocity.current.y *= linearFriction;
       angularVelocity.current *= angularFriction;
-      if (spriteWidth > 200) angularVelocity.current = 0.2; // A bit hacky but fine
+      if (spriteWidth > 200) angularVelocity.current = 0.2; // A bit hacky but fine, it sets the moon's rotation to always be 0.2
         
       // Apply pushback force
       linearVelocity.current.x += -position.current.x * pushBackForce;
@@ -151,21 +151,30 @@ function LogoLetter({ sprite, spriteWidth, onMouseEnter, onMouseLeave, onMouseDo
     return () => cancelAnimationFrame(frameId);
   }, []);
 
+  useImperativeHandle(ref, () => imgRef.current);
+
   return (
     <img
+      className="no-select logo-piece"
       src={sprite}
-      alt="logo part"
       style={style}
-      ref={imgRef}
+      ref={(el) => {
+        imgRef.current = el;
+        if (typeof ref === 'function') {
+          ref(el);
+        } else if (ref) {
+          ref.current = el;
+        }
+      }}
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       onMouseDown={onMouseDown}
       onMouseUp={onMouseUp}
     />
   );
-}
+});
 
-export default function Logo() {
+export default function Logo( {setRefs} ) {
   const divRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -209,9 +218,10 @@ export default function Logo() {
     <div className="logo-container" ref={divRef}>
         {letters.map((letter, index) => (
             <LogoLetter
-                key={index}
-                sprite={letter.src}
-                spriteWidth={letter.width * scale}
+              key={index}
+              sprite={letter.src}
+              spriteWidth={letter.width * scale}
+              ref={(el) => setRefs(index, el)}
             />
         ))}
     </div>

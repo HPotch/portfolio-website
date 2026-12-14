@@ -2,11 +2,12 @@
   --text: #ff0000;
   --background-light: #f1e6d8;
   --background-dark: #1b140b;
-  --background-highlight: #d4ba99;
-  --primary: #fa912f;
+  --background-highlight: #92754f;
+  --primary: #f09949;
   --primary-dark: #833e16;
   --secundary: #69388a;
   --secundary-dark: #341e36;
+  --shadow: #21062746;
 
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: system-ui, 'Segoe UI', Roboto, sans-serif;

@@ -1,0 +1,13 @@
+.big-moon {
+    position: static;
+    width: 0px;
+    height: auto;
+    background-repeat: no-repeat;
+    background-image: url(src/assets/logo_parts/Moon.webp);
+}
+
+@keyframes width-to-1000 {
+    to {
+        width: 1000px;
+    }
+}

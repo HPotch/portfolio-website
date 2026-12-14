@@ -23,7 +23,7 @@ export default function ParallaxLayer({ className, depth, mouseInfluence}) {
         const update = () => {
             const parallaxPositionX = window.scrollX + (mousePosition.current.x * mouseInfluence);
             const parallaxPositionY = window.scrollY + (mousePosition.current.y * mouseInfluence);
-            const parallaxModifier = (10 / depth) * (window.scrollY * 0.01);
+            const parallaxModifier = (10 / depth);
 
           setStyle({
             transform:
