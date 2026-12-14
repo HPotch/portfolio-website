@@ -45,7 +45,7 @@ export default function Main(){
           backgroundRef.current.style.filter = `blur(0px)`;
           backgroundRef.current.style.height = `${50 + (current * 45)}vh`;
           backgroundRef.current.style.width = `${80 + (current * 17)}vw`;
-          backgroundRef.current.style.borderRadius = `${300 - (current * 298)}px`;
+          backgroundRef.current.style.borderRadius = `${300 - (current * 296)}px`;
           backgroundRef.current.style.clipPath = `inset(0 round ${300 - (current * 298)}px)`;
         }
 
