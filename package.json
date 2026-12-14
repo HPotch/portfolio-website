@@ -2,8 +2,11 @@
   "name": "hpotch-portfolio",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://hpotch.github.io/portfolio-website/",
   "type": "module",
   "scripts": {
+    "predeploy": "npm run build",
+    "deploy": "portfolio-website -d build",
     "dev": "vite",
     "build": "vite build",
     "lint": "oxlint",
@@ -25,6 +28,7 @@
     "@vitejs/devtools-rolldown": "^0.8.3",
     "@vitejs/devtools-vite": "^0.8.3",
     "@vitejs/plugin-react": "^6.3.0",
+    "gh-pages": "^6.3.0",
     "oxlint": "^1.94.0",
     "vite": "^8.4.0"
   }
