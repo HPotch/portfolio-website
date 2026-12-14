@@ -17,9 +17,6 @@
   height: 40vh;
   width: 80vw;
   border-radius: 300px;
-  border-color: var(--background-highlight);
-  border-width: 10px;
-  border-style: double;
 
   position: fixed; 
   display: flex;
@@ -27,6 +24,7 @@
   align-items: center;
   clip-path: inset(0 round 500px); 
   z-index: 1;
+  box-shadow: inset 6px 4px 5px 0 var(--shadow), inset -10px -8px 4px 0 var(--highlight);
 
   filter: blur(5px);
   animation: blur-in 2000ms cubic-bezier(.18,.72,.43,.95) forwards;
